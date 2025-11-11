@@ -3,6 +3,8 @@ package entities;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,33 +13,24 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 
-/**
- * Book JPA entity mapped to table "books".
- *
- * Fields:
- * - id: Integer primary key (auto-generated)
- * - title: String, max 255 chars, required
- * - author: String, max 255 chars, required
- * - publishedAt: LocalDate, optional
- * - pages: Integer, optional
- * - price: BigDecimal(precision=10, scale=2), optional
- * - stockStatus: enum persisted as STRING
- *
- * equals/hashCode are based on the primary key (id) via Lombok's @EqualsAndHashCode.Include.
- */
 @Data
 @Entity
 @Table(name = "books")
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(onlyExplicitlyIncluded = true)
+@ToString(of = {"id", "title"})
 public class Book implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -49,9 +42,6 @@ public class Book implements Serializable {
     @Column(length = 255, nullable = false)
     private String title;
 
-    @Column(length = 255, nullable = false)
-    private String author;
-
     private LocalDate publishedAt;
 
     private Integer pages;
@@ -61,4 +51,11 @@ public class Book implements Serializable {
 
     @Enumerated(EnumType.STRING)
     private StockStatus stockStatus;
+
+    // Many-to-many to authors. Book is the owning side.
+    @ManyToMany
+    @JoinTable(name = "book_author",
+        joinColumns = @JoinColumn(name = "book_id"),
+        inverseJoinColumns = @JoinColumn(name = "author_id"))
+    private Set<Author> authors = new HashSet<>();
 }
