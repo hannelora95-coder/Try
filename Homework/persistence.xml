@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.0"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_0.xsd">
+
+  <persistence-unit name="testpu" transaction-type="RESOURCE_LOCAL">
+    <provider>org.eclipse.persistence.jpa.PersistenceProvider</provider>
+
+    <!-- Entities present in this project -->
+    <class>entities.Item</class>
+    <class>entities.Book</class>
+
+    <properties>
+      <!-- reduce log noise -->
+      <property name="eclipselink.logging.level" value="WARNING"/>
+
+      <!-- Hint EclipseLink about the target DB (Derby) -->
+      <property name="eclipselink.target-database" value="Derby"/>
+
+      <!-- JDBC connection (choose the variant appropriate for your setup) -->
+      <!-- Network client Derby (requires derbyclient.jar on classpath) -->
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:derby://localhost/testdb;create=true"/>
+      <property name="jakarta.persistence.jdbc.driver" value="org.apache.derby.jdbc.ClientDriver"/>
+
+      <!-- Embedded Derby (uncomment if you prefer embedded mode; requires derby.jar) -->
+      <!--
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:derby:testdb;create=true"/>
+      <property name="jakarta.persistence.jdbc.driver" value="org.apache.derby.jdbc.EmbeddedDriver"/>
+      -->
+
+      <property name="jakarta.persistence.jdbc.user" value="APP"/>
+      <property name="jakarta.persistence.jdbc.password" value="APP"/>
+
+      <!-- DDL generation: create tables if missing and output SQL script -->
+      <property name="eclipselink.ddl-generation" value="create-tables"/>
+      <property name="eclipselink.ddl-generation.output-mode" value="both"/>
+      <property name="eclipselink.create-ddl-jdbc-file-name" value="create.sql"/>
+    </properties>
+  </persistence-unit>
+</persistence>
