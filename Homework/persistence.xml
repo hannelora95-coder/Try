@@ -10,24 +10,15 @@
     <!-- Entities present in this project -->
     <class>entities.Item</class>
     <class>entities.Book</class>
+    <class>entities.Author</class>
 
     <properties>
       <!-- reduce log noise -->
       <property name="eclipselink.logging.level" value="WARNING"/>
 
-      <!-- Hint EclipseLink about the target DB (Derby) -->
-      <property name="eclipselink.target-database" value="Derby"/>
-
-      <!-- JDBC connection (choose the variant appropriate for your setup) -->
-      <!-- Network client Derby (requires derbyclient.jar on classpath) -->
-      <property name="jakarta.persistence.jdbc.url" value="jdbc:derby://localhost/testdb;create=true"/>
-      <property name="jakarta.persistence.jdbc.driver" value="org.apache.derby.jdbc.ClientDriver"/>
-
-      <!-- Embedded Derby (uncomment if you prefer embedded mode; requires derby.jar) -->
-      <!--
-      <property name="jakarta.persistence.jdbc.url" value="jdbc:derby:testdb;create=true"/>
+      <!-- Use embedded Derby local database named 'books' -->
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:derby:books;create=true"/>
       <property name="jakarta.persistence.jdbc.driver" value="org.apache.derby.jdbc.EmbeddedDriver"/>
-      -->
 
       <property name="jakarta.persistence.jdbc.user" value="APP"/>
       <property name="jakarta.persistence.jdbc.password" value="APP"/>
